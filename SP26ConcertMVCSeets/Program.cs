@@ -16,6 +16,21 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    //3 Services: 1. Access database, 2. Create Roles, 3. Create Users
+    var services = scope.ServiceProvider;
+    try
+    {
+        InitialDatabase.InitializeDatabase(services);
+    }
+    catch (Exception serviceException)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(serviceException, "Error occured while populating database");
+    }
+}//end scope
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

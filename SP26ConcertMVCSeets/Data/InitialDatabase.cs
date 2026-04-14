@@ -7,7 +7,7 @@ namespace SP26ConcertMVCSeets.Data
     public class InitialDatabase
     {
         //Scope
-        public void InitializeDatabase(IServiceProvider services)
+        public static void InitializeDatabase(IServiceProvider services)
         {
             ApplicationDbContext database = 
                 services.GetRequiredService<ApplicationDbContext>();
