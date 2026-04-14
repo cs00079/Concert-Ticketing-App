@@ -1,10 +1,14 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using SP26ConcertClassLibrarySeets
+using SP26ConcertClassLibrarySeets;
 namespace SP26ConcertMVCSeets.Data
 {
     public class ApplicationDbContext : IdentityDbContext
     {
+        public DbSet<Venue> Venues { get; set; }
+        
+        public DbSet<Event> Events { get; set; }
+
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
         {
