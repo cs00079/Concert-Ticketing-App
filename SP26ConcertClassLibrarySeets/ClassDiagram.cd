@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="SP26ConcertClassLibrarySeets.AppUser">
+    <Position X="0.5" Y="0.75" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAQAAEAAAAAAAAAIAAAAAAAAAAIAAAABAAAABAAQIAg=</HashCode>
+      <FileName>AppUser.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="Tickets" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="SP26ConcertClassLibrarySeets.Event">
+    <Position X="4.75" Y="0.75" Width="1.25" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAgAIAAAAAAABAAAAAAAIAAQAABAAAAAAAAAAA=</HashCode>
+      <FileName>Event.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Venue" />
+    </ShowAsAssociation>
+    <ShowAsCollectionAssociation>
+      <Property Name="Tickets" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="SP26ConcertClassLibrarySeets.Ticket">
+    <Position X="2.5" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAgAAAAAAAAABIAAgAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Ticket.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="AppUser" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="SP26ConcertClassLibrarySeets.Venue">
+    <Position X="6.5" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAgAAIAAAAAQACAgIAAAAJAAAABAAQIAA=</HashCode>
+      <FileName>Venue.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Enum Name="SP26ConcertClassLibrarySeets.VenueType" Collapsed="true">
+    <Position X="2.75" Y="4" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Venue.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
