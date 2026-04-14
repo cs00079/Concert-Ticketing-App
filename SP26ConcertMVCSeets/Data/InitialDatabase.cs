@@ -56,7 +56,23 @@ namespace SP26ConcertMVCSeets.Data
 
             if (!database.Tickets.Any())
             {
-                    Ticket ticket = new Ticket();
+                AppUser customer = database.AppUsers.Where(a => a.Email ==
+                    "Test.Customer1@test.com").First();
+                Event @event = database.Events.First();
+
+                
+                Ticket ticket = new Ticket(customer,@event,true,100);
+                database.Tickets.Add(ticket);
+
+                @event = database.Events.Where(e => e.EventName == "Event2").First();
+
+                ticket = new Ticket(customer, @event, true, 200);
+                database.Tickets.Add(ticket);
+
+
+
+
+                database.SaveChanges();
             }
 
 
