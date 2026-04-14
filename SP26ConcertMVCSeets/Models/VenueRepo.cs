@@ -9,11 +9,11 @@ namespace SP26ConcertMVCSeets.Models
         //Dependency Injection
         public VenueRepo(ApplicationDbContext dbContext)
         {
-            this.database 
+            
             
         }
 
-        public List<Venue> GetAllVenues()
+        public List<Venue> GetAllVenues();
         {
             //Connect to DB
 
