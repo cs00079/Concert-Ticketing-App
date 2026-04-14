@@ -1,4 +1,6 @@
-﻿using SP26ConcertClassLibrarySeets;
+﻿using Microsoft.AspNetCore.Identity;
+using SP26ConcertClassLibrarySeets;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace SP26ConcertMVCSeets.Data
 {
@@ -9,6 +11,8 @@ namespace SP26ConcertMVCSeets.Data
         {
             ApplicationDbContext database = 
                 services.GetRequiredService<ApplicationDbContext>();
+            UserManager<AppUser> userManager = 
+                services.GetRequiredService<UserManager<AppUser>>();
             //Venue
             //Method Signature
             //Name, Number and Order of Parameters
@@ -16,6 +20,12 @@ namespace SP26ConcertMVCSeets.Data
 
             //Declaration -> Venue Seets
             //Instantiation
+
+            if (!database.AppUsers.Any())
+            {
+                AppUser customer = new AppUser("Test.Customer1@test.com", "Test.Customer1", "Colin", "Seets");
+                userManager.CreateAsync(customer).Wait();
+            }
 
             if (!database.Venues.Any()) {
                 Venue venue = new Venue("Venue1", "AddressLine1", null, "Morgantown", "WV",
@@ -32,12 +42,22 @@ namespace SP26ConcertMVCSeets.Data
             {
                 //LINQ = Language Integrated Query
                 Venue venue = database.Venues.Where(v => v.VenueName == "Venue1").First();
-                Event @event = new Event();
+                Event @event = new Event(venue, "Event1", new DateTime(2026,05,05), 
+                    true,100m);
+                database.Events.Add(@event);
 
-            
+                @event = new Event(venue, "Event2", new DateTime(2026, 06, 06),
+                    false, 0);
+                database.Events.Add(@event);
+
+                database.SaveChanges() ;
 
             }
 
+            if (!database.Tickets.Any())
+            {
+                    Ticket ticket = new Ticket();
+            }
 
 
         }
