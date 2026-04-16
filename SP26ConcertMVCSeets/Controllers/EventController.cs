@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SP26ConcertClassLibrarySeets;
 using SP26ConcertClassLibrarySeets;
-using SP26ConcertMVCFurlong.Models;
-using SP26ConcertMVCFurlong.ViewModels;
-namespace SP26ConcertMVCFurlong.Controllers
+using SP26ConcertMVCSeets.Models;
+using SP26ConcertMVCSeets.ViewModels;
+namespace SP26ConcertMVCSeets.Controllers
 {
     public class EventController : Controller
     {
@@ -76,6 +76,11 @@ namespace SP26ConcertMVCFurlong.Controllers
 
 
 
+            Event @event = new Event(venue, "NewEvent", null, true, 100);
+            Artist Colin = new Artist("Colin", "Seets");
+            colin.ArtistID = 1;
+            Genre genre = new Genre("Country");
+            genre.GenreID = 1;
 
 
 
@@ -92,6 +97,7 @@ namespace SP26ConcertMVCFurlong.Controllers
 
 
 
+            viewModel
 
 
 
@@ -101,6 +107,11 @@ namespace SP26ConcertMVCFurlong.Controllers
 
 
 
+
+            if(viewModel.VenueID != null)
+            {
+                events = events.Where)e => e.Artists.Any(genre =>)
+            }
 
 
 

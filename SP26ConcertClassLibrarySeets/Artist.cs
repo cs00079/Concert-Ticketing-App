@@ -27,7 +27,7 @@ namespace SP26ConcertClassLibrarySeets
         }
 
         public List<Ticket> Tickets { get; set; } ) new List<Ticket>();
-        Public List<Artist> Artists { Get; 
+        Public List<Artist> Artists { get } 
 
             public Artist(string first, string last)
             this.FirstName = First

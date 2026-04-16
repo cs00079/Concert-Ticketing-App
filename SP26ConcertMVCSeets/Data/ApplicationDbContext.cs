@@ -15,6 +15,7 @@ namespace SP26ConcertMVCSeets.Data
 
         public DbSet<Artist> Artists { get; set; }
 
+        public DbSet<Genre> Genres { get; set; }
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
         {
