@@ -1,22 +1,27 @@
-﻿using SP26ConcertMVCSeets.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using SP26ConcertClassLibrarySeets;
+using SP26ConcertMVCSeets.Data;
 
 namespace SP26ConcertMVCSeets.Models
 {
     public class EventRepo : IEventRepo
-
     {
-        private ApplicationDBContext database;
-        
-        public EventRepo(ApplicationDbContext dbContext)
+        private readonly ApplicationDbContext _context;
+
+        public EventRepo(ApplicationDbContext context)
         {
-            this.database = dbContext;
+            _context = context;
         }
 
-        public 
-        
         public List<Event> GetAllEvents()
         {
-            return database.Events.ToList();
+            return _context.Events.ToList();
         }
+
+
+
+
+
+
     }
 }

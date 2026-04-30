@@ -1,1 +1,40 @@
-﻿
+﻿@using SP26ConcertClassLibrarySeets
+@model IEnumerable<Venue>
+@{
+    ViewData["Title"] = "ListAllVenues";
+}
+
+<h1>List All Venues</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Venue Name</th>
+            <th>Address</th>
+            <th>Capacity</th>
+            <th>Type</th>
+            <th>Next Event</th>
+            <th>Number of Events</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Venue currentVenue in Model)
+        {
+            <tr>
+                <td>@currentVenue.VenueName</td>
+                <td>@currentVenue.AddressFriendlyName</td>
+                <td>@currentVenue.VenueType</td>
+                <td>@currentVenue.Capacity</td>
+                @if (currentVenue.Events.Any(e => e.Date >= DateTime.Now))
+                {
+                    <td>@currentVenue.Events.Where(e => e.Date >= DateTime.Now).OrderBy(e => e.Date).First().EventName - @currentVenue.Events.Where(e => e.Date >= DateTime.Now).OrderBy(e => e.Date).First().Date</td>
+                }
+                else
+                {
+                    <td>No upcoming Events!</td>
+                }
+                <td>@currentVenue.Events.Count()</td>
+            </tr>
+        }
+    </tbody>
+</table>

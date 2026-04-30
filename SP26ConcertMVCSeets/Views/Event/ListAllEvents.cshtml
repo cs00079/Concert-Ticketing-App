@@ -1,0 +1,64 @@
+﻿@using SP26ConcertMVCSeets.ViewModels
+@model SearchEventsViewModel
+@{
+    ViewData["Title"] = "List All Events";
+}
+
+<h1>List All Events</h1>
+
+<form asp-controller="Event" asp-action="ListAllEvents" method="post">
+
+    <div class="form-group">
+        <label class="form-label" for="searchTerm">Date Time</label>
+        <input asp-for="Date" class="form-control" id="dateTime" name="Date" />
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" for="searchTerm">Event Name</label>
+        <input asp-for="EventName" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" asp-for="ArtistID">Artist</label>
+        <select asp-for="ArtistID" class="form-control" asp-items="@ViewBag.ArtistDropdown">
+            <option value="">None Selected</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+@if (Model.Events != null)
+{
+    @if (Model.Events.Any())
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var currentEvent in Model.Events)
+                {
+                    <tr>
+                        <td>@currentEvent.EventName</td>
+                        @if (currentEvent.Date == null)
+                        {
+                            <td>No Date</td>
+                        }
+                        else
+                        {
+                            <td>@currentEvent.Date?.ToString("g")</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+else
+{
+    <p>No events found.</p>
+}

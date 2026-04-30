@@ -22,6 +22,36 @@ namespace SP26ConcertMVCSeets.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ArtistEvent", b =>
+                {
+                    b.Property<int>("ArtistsArtistId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EventsEventId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ArtistsArtistId", "EventsEventId");
+
+                    b.HasIndex("EventsEventId");
+
+                    b.ToTable("ArtistEvent");
+                });
+
+            modelBuilder.Entity("ArtistGenre", b =>
+                {
+                    b.Property<int>("ArtistsArtistId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("GenresGenreID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ArtistsArtistId", "GenresGenreID");
+
+                    b.HasIndex("GenresGenreID");
+
+                    b.ToTable("ArtistGenre");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -233,6 +263,27 @@ namespace SP26ConcertMVCSeets.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("SP26ConcertClassLibrarySeets.Artist", b =>
+                {
+                    b.Property<int>("ArtistId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ArtistId"));
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ArtistId");
+
+                    b.ToTable("Artists");
+                });
+
             modelBuilder.Entity("SP26ConcertClassLibrarySeets.Event", b =>
                 {
                     b.Property<int>("EventId")
@@ -262,6 +313,23 @@ namespace SP26ConcertMVCSeets.Data.Migrations
                     b.HasIndex("VenueID");
 
                     b.ToTable("Events");
+                });
+
+            modelBuilder.Entity("SP26ConcertClassLibrarySeets.Genre", b =>
+                {
+                    b.Property<int>("GenreID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GenreID"));
+
+                    b.Property<string>("GenreName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("GenreID");
+
+                    b.ToTable("Genres");
                 });
 
             modelBuilder.Entity("SP26ConcertClassLibrarySeets.Ticket", b =>
@@ -371,6 +439,36 @@ namespace SP26ConcertMVCSeets.Data.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasDiscriminator().HasValue("AppUser");
+                });
+
+            modelBuilder.Entity("ArtistEvent", b =>
+                {
+                    b.HasOne("SP26ConcertClassLibrarySeets.Artist", null)
+                        .WithMany()
+                        .HasForeignKey("ArtistsArtistId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SP26ConcertClassLibrarySeets.Event", null)
+                        .WithMany()
+                        .HasForeignKey("EventsEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ArtistGenre", b =>
+                {
+                    b.HasOne("SP26ConcertClassLibrarySeets.Artist", null)
+                        .WithMany()
+                        .HasForeignKey("ArtistsArtistId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SP26ConcertClassLibrarySeets.Genre", null)
+                        .WithMany()
+                        .HasForeignKey("GenresGenreID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

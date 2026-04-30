@@ -12,13 +12,14 @@ namespace SP26ConcertClassLibrarySeets
         [Key]
         public int GenreID { get; set; }
         [Required]
-        public string Name { get; set; }
+        public string GenreName { get; set; }
         public List<Artist> Artists { get; set; } = new List<Artist>();
-
-        public Genre (string  name)
+        public Genre(string genreName)
         {
-            this.Name = name;
-
+            this.GenreName = genreName;
+        }
+        public Genre()
+        {
         }
     }
 }

@@ -5,21 +5,17 @@ namespace SP26ConcertMVCSeets.Models
 {
     public class VenueRepo : IVenueRepo
     {
-        private AppliacationDbContext database;
-        //Dependency Injection
+        private ApplicationDbContext _database;  // ← fix typo "AppliacationDbContext"
+
+        // Dependency Injection
         public VenueRepo(ApplicationDbContext dbContext)
         {
-            
-            
+            this._database = dbContext;  // ← assign it here
         }
 
-        public List<Venue> GetAllVenues();
+        public List<Venue> GetAllVenues()  // ← remove the semicolon after ()
         {
-            //Connect to DB
-
-            //Get all venues
-
-            //
+            return _database.Venues.ToList();
         }
     }
 }

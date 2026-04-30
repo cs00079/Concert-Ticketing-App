@@ -32,6 +32,7 @@ namespace SP26ConcertClassLibrarySeets
         public Venue Venue { get; set; }
 
         public List<Ticket> Tickets { get; set; } = new List<Ticket>();
+        public List<Artist> Artists { get; set; } = new List<Artist>();
         public Event(Venue venue, string eventName, DateTime? date, bool openSeating, decimal generalAdmissionPrice)
         {
             this.Venue = venue;

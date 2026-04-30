@@ -6,36 +6,16 @@ namespace SP26ConcertMVCSeets.Controllers
 {
     public class VenueController : Controller
     {
-        private IVenueRepo ivenueRepo;
-        private object iVenueRepo;
+        private IVenueRepo _ivenueRepo;
 
-        public VenueController()
-        {
-        }
-
-        //Dependency Injection
-        //Dependency Inversion
         public VenueController(IVenueRepo venueRepo)
         {
-            
-            this.iVenueRepo = venueRepo;
+            this._ivenueRepo = venueRepo;
         }
-
-
 
         public IActionResult ListAllVenues()
         {
-
-            //Connnect to the database - not directly connect to DB
-            List<Venue> venues = this.iVenueRepo.GetAllVenues();
-
-
-
-            //Create a list of venues
-
-            //Get venues from the database
-
-            //Add venues to the list
+            List<Venue> venues = this._ivenueRepo.GetAllVenues();
             return View(venues);
         }
     }
