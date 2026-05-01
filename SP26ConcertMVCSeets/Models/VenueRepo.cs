@@ -1,21 +1,23 @@
-﻿using SP26ConcertClassLibrarySeets;
+﻿using Microsoft.EntityFrameworkCore;
+using SP26ConcertClassLibrarySeets;
 using SP26ConcertMVCSeets.Data;
 
 namespace SP26ConcertMVCSeets.Models
 {
     public class VenueRepo : IVenueRepo
     {
-        private ApplicationDbContext _database;  // ← fix typo "AppliacationDbContext"
+        private ApplicationDbContext database;
 
-        // Dependency Injection
+        //dependency injection
         public VenueRepo(ApplicationDbContext dbContext)
         {
-            this._database = dbContext;  // ← assign it here
+            this.database = dbContext;
         }
 
-        public List<Venue> GetAllVenues()  // ← remove the semicolon after ()
+        public List<Venue> GetAllVenues()
         {
-            return _database.Venues.ToList();
+            //Get all venues
+            return database.Venues.Include(v => v.Events).ToList();
         }
     }
 }

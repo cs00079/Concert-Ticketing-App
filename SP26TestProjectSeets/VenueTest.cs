@@ -12,21 +12,22 @@ namespace SP26TestProjectSeets
         public void ShouldListAllVenues()
         {
             //Arrange
-            List<Venue> expectedVenues = new List<Venue>();
-            expectedVenues.Add(new Venue("Test1", "ADdddress1", null, "morgantown", "wv", "26810", "US", VenueType.Indoor, 300));
-            expectedVenues.Add(new Venue("Test2", "ADdddress12", null, "morgantown3", "ww", "26810", "USA", VenueType.Indoor, 300));
-            expectedVenues.Add(new Venue("Test4", "ADdddress14", null, "morgantown4", "wv", "26810", "USW", VenueType.Indoor, 400));
+            List<Venue> expectedvenues = new List<Venue>();
+            expectedvenues.Add(new Venue("Test1", "TestAddressLine1", null, "City",
+                "State", "Zip", "USA", VenueType.Indoor, 100));
+            expectedvenues.Add(new Venue("Test2", "TestAddressLine2", null, "City",
+                "State", "Zip", "USA", VenueType.Outdoor, 200));
 
             Mock<IVenueRepo> mockVenueRepo = new Mock<IVenueRepo>();
-            mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(expectedVenues);
+            mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(expectedvenues);
 
             //Act
             VenueController controller = new VenueController(mockVenueRepo.Object);
             ViewResult result = controller.ListAllVenues() as ViewResult;
-            List<Venue> actualVenues = result?.Model as List<Venue>;
+            List<Venue> actualVenues = result.Model as List<Venue>;
 
             //Assert
-            Assert.Equal(expectedVenues.Count, actualVenues?.Count);
+            Assert.Equal(expectedvenues.Count, actualVenues.Count);
         }
     }
 }

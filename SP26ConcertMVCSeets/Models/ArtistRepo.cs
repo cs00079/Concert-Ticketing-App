@@ -5,14 +5,15 @@ namespace SP26ConcertMVCSeets.Models
 {
     public class ArtistRepo : IArtistRepo
     {
-        private readonly ApplicationDbContext _context;
-        public ArtistRepo(ApplicationDbContext context)
+        private ApplicationDbContext database;
+        public ArtistRepo(ApplicationDbContext dbContext)
         {
-            _context = context;
+            this.database = dbContext;
         }
+
         public List<Artist> GetAllArtists()
         {
-            return _context.Artists.ToList();
+            return this.database.Artists.ToList();
         }
     }
 }

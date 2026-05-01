@@ -8,14 +8,18 @@ namespace SP26ConcertMVCSeets.Models
     {
         private ApplicationDbContext database;
 
-        public EventRepo(ApplicationDbContext dbcontext)
+        public EventRepo(ApplicationDbContext dbContext)
         {
-            this.database = dbcontext;
+            this.database = dbContext;
         }
 
         List<Event> IEventRepo.GetAllEvents()
         {
-            return database.Events.Include(e => e.Artists).ThenInclude(a => a.Genres).Include(e => e.Venue).ToList();
+            return database.Events
+                .Include(e => e.Artists)
+                .ThenInclude(a => a.Genres)
+                .Include(e => e.Venue)
+                .ToList();
         }
     }
 }
