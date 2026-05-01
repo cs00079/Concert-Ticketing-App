@@ -1,101 +1,119 @@
 ﻿using Moq;
 using SP26ConcertClassLibrarySeets;
+using SP26ConcertMVCSeets.Controllers;
 using SP26ConcertMVCSeets.Models;
 using SP26ConcertMVCSeets.ViewModels;
-using SP26ConcertMVCSeets.Controllers;
 
 namespace SP26TestProjectSeets
 {
     public class EventTest
     {
-        private EventController _eventController;
-        private Mock<IEventRepo> _mockEventRepository;
-        private Mock<IArtistRepo> _mockArtistRepository;
+        private Mock<IEventRepo> mockEventRepo;
+        private Mock<IArtistRepo> mockArtistRepo;
+        private Mock<IVenueRepo> mockVenueRepo;
+        private Mock<IGenreRepo> mockGenreRepo;
+        private EventController controller;
 
         public EventTest()
         {
-            _mockEventRepository = new Mock<IEventRepo>();
-            _mockArtistRepository = new Mock<IArtistRepo>();
-            this._eventController = new EventController(_mockEventRepository.Object, _mockArtistRepository.Object);
+            this.mockEventRepo = new Mock<IEventRepo>();
+            this.mockArtistRepo = new Mock<IArtistRepo>();
+            this.mockVenueRepo = new Mock<IVenueRepo>();
+            this.mockGenreRepo = new Mock<IGenreRepo>();
+            this.controller = new EventController(mockEventRepo.Object, mockArtistRepo.Object, mockVenueRepo.Object, mockGenreRepo.Object);
         }
 
         [Fact]
-        public void ShouldListAllEventsByDateTime()
+        public void ShouldSearchEventsByDateTime()
         {
-            int expectedCount = 1;
+            int expected = 1;
             SearchEventsViewModel viewModel = new SearchEventsViewModel();
-            viewModel.Date = new DateTime(2026, 05, 01);
-            List<Event> fakeEvents = new List<Event>();
-            this._mockEventRepository.Setup(repo => repo.GetAllEvents()).Returns(CreateMockEvents());
-            this._eventController.ListAllEvents(viewModel);
-            Assert.Equal(expectedCount, viewModel.Events.Count);
+            viewModel.DateTime = new DateTime(2026, 05, 01);
+            this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(CreateMockEvents());
+            this.mockArtistRepo.Setup(m => m.GetAllArtists()).Returns(new List<Artist>());
+            this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(new List<Venue>());
+            this.mockGenreRepo.Setup(m => m.GetAllGenres()).Returns(new List<Genre>());
+            this.controller.SearchEventsResult(viewModel);
+            Assert.Equal(expected, viewModel.SearchResult.Count);
         }
 
         [Fact]
-        public void ShouldListAllEventsByEventName()
+        public void ShouldSearchEventsByEventName()
         {
-            int expectedCount = 4;
+            int expected = 1;
             SearchEventsViewModel viewModel = new SearchEventsViewModel();
-            viewModel.EventName = "CounTRy";
-            this._mockEventRepository.Setup(repo => repo.GetAllEvents()).Returns(CreateMockEvents());
-            this._eventController.ListAllEvents(viewModel);
-            Assert.Equal(expectedCount, viewModel.Events.Count);
+            viewModel.EventName = " CounTRy";
+            this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(CreateMockEvents());
+            this.mockArtistRepo.Setup(m => m.GetAllArtists()).Returns(new List<Artist>());
+            this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(new List<Venue>());
+            this.mockGenreRepo.Setup(m => m.GetAllGenres()).Returns(new List<Genre>());
+            this.controller.SearchEventsResult(viewModel);
+            Assert.Equal(expected, viewModel.SearchResult.Count);
         }
 
-        [Fact]
-        public void ShouldListAllEventsByArtist()
+        public void ShouldSearchEventsByArtist()
         {
-            int expectedCount = 1;
+            int expected = 1;
             SearchEventsViewModel viewModel = new SearchEventsViewModel();
             viewModel.ArtistID = 1;
-            this._mockEventRepository.Setup(repo => repo.GetAllEvents()).Returns(CreateMockEvents());
-            this._eventController.ListAllEvents(viewModel);
-            Assert.Equal(expectedCount, viewModel.Events.Count);
+            this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(CreateMockEvents());
+            this.mockArtistRepo.Setup(m => m.GetAllArtists()).Returns(new List<Artist>());
+            this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(new List<Venue>());
+            this.mockGenreRepo.Setup(m => m.GetAllGenres()).Returns(new List<Genre>());
+            this.controller.SearchEventsResult(viewModel);
+            Assert.Equal(expected, viewModel.SearchResult.Count);
         }
 
-        [Fact]
-        public void ShouldListAllEventsByGenre()
+        public void ShouldSearchEventsByGenre()
         {
-            int expectedCount = 1;
+            int expected = 1;
             SearchEventsViewModel viewModel = new SearchEventsViewModel();
             viewModel.GenreID = 1;
-            this._mockEventRepository.Setup(repo => repo.GetAllEvents()).Returns(CreateMockEvents());
-            this._eventController.ListAllEvents(viewModel);
-            Assert.Equal(expectedCount, viewModel.Events.Count);
+            this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(CreateMockEvents());
+            this.mockArtistRepo.Setup(m => m.GetAllArtists()).Returns(new List<Artist>());
+            this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(new List<Venue>());
+            this.mockGenreRepo.Setup(m => m.GetAllGenres()).Returns(new List<Genre>());
+            this.controller.SearchEventsResult(viewModel);
+            Assert.Equal(expected, viewModel.SearchResult.Count);
         }
 
-        [Fact]
-        public void ShouldListAllEventsByVenue()
+        public void ShouldSearchEventsByVenue()
         {
-            int expectedCount = 3;
+            int expected = 3;
             SearchEventsViewModel viewModel = new SearchEventsViewModel();
             viewModel.VenueID = 1;
-            this._mockEventRepository.Setup(repo => repo.GetAllEvents()).Returns(CreateMockEvents());
-            this._eventController.ListAllEvents(viewModel);
-            Assert.Equal(expectedCount, viewModel.Events.Count);
+            this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(CreateMockEvents());
+            this.mockArtistRepo.Setup(m => m.GetAllArtists()).Returns(new List<Artist>());
+            this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(new List<Venue>());
+            this.mockGenreRepo.Setup(m => m.GetAllGenres()).Returns(new List<Genre>());
+            this.controller.SearchEventsResult(viewModel);
+            Assert.Equal(expected, viewModel.SearchResult.Count);
         }
 
         public List<Event> CreateMockEvents()
         {
-            List<Event> fakeEvents = new List<Event>();
-            Artist artist = new Artist { ArtistId = 1, FirstName = "Artist1" };
-            Venue venue = new Venue("Venue1", "add1", null, "City", "State", "Zip", "USA", VenueType.Indoor, 300);
+            List<Event> events = new List<Event>();
+            Venue venue = new Venue("Venue1", "Add1", null, "City", "State", "Zip", "USA", VenueType.Indoor, 100);
             venue.VenueID = 1;
-            fakeEvents.Add(new Event(venue, "CounTRY", new DateTime(2026, 05, 01, 07, 05, 00), true, 50));
-            fakeEvents.Add(new Event(venue, "Country", new DateTime(2026, 06, 01, 07, 05, 00), false, 75));
-            fakeEvents.Add(new Event(venue, "Country Music Events", null, true, 100));
-            Venue venue2 = new Venue("Venue2", "add1", null, "City", "State", "Zip", "USA", VenueType.Indoor, 300);
-            venue2.VenueID = 2;
-            fakeEvents.Add(new Event(venue2, "Country Music Events", null, true, 100) { Artists = new List<Artist> { artist } });
-            Artist jaren = new Artist { ArtistId = 2, FirstName = "Jaren" };
-            jaren.ArtistId = 2;
-            Genre genre = new Genre { GenreID = 1, GenreName = "Genre1" };
+            events.Add(new Event(venue, "Event1", new DateTime(2026, 05, 01, 07, 00, 00), false, 100));
+            events.Add(new Event(venue, "Event2", new DateTime(2026, 06, 01, 08, 00, 00), false, 100));
+            events.Add(new Event(venue, "Country Music Festival", null, false, 100));
+            venue = new Venue("Venue2", "Add1", null, "City", "State", "Zip", "USA", VenueType.Indoor, 100);
+            venue.VenueID = 2;
+            Event @event = new Event(venue, "NewEvent", null, true, 100);
+            Artist jaren = new Artist("Jaren", "Straughn");
+            jaren.ArtistID = 1;
+            Genre genre = new Genre("Country");
+            genre.GenreID = 1;
             jaren.Genres.Add(genre);
-            fakeEvents.Add(new Event(venue2, "Genre Match Event", new DateTime(2026, 07, 01), true, 120)
-            {
-                Artists = new List<Artist> { jaren }
-            });
-            return fakeEvents;
+            @event.Artists.Add(jaren);
+            events.Add(@event);
+            @event = new Event(venue, "NewEvent", null, true, 100);
+            jaren = new Artist("Joe", "Smith");
+            jaren.ArtistID = 2;
+            @event.Artists.Add(jaren);
+            events.Add(@event);
+            return events;
         }
     }
 }

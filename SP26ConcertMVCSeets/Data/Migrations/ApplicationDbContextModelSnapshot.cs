@@ -24,28 +24,28 @@ namespace SP26ConcertMVCSeets.Data.Migrations
 
             modelBuilder.Entity("ArtistEvent", b =>
                 {
-                    b.Property<int>("ArtistsArtistId")
+                    b.Property<int>("ArtistsArtistID")
                         .HasColumnType("int");
 
-                    b.Property<int>("EventsEventId")
+                    b.Property<int>("EventsEventID")
                         .HasColumnType("int");
 
-                    b.HasKey("ArtistsArtistId", "EventsEventId");
+                    b.HasKey("ArtistsArtistID", "EventsEventID");
 
-                    b.HasIndex("EventsEventId");
+                    b.HasIndex("EventsEventID");
 
                     b.ToTable("ArtistEvent");
                 });
 
             modelBuilder.Entity("ArtistGenre", b =>
                 {
-                    b.Property<int>("ArtistsArtistId")
+                    b.Property<int>("ArtistsArtistID")
                         .HasColumnType("int");
 
                     b.Property<int>("GenresGenreID")
                         .HasColumnType("int");
 
-                    b.HasKey("ArtistsArtistId", "GenresGenreID");
+                    b.HasKey("ArtistsArtistID", "GenresGenreID");
 
                     b.HasIndex("GenresGenreID");
 
@@ -265,11 +265,11 @@ namespace SP26ConcertMVCSeets.Data.Migrations
 
             modelBuilder.Entity("SP26ConcertClassLibrarySeets.Artist", b =>
                 {
-                    b.Property<int>("ArtistId")
+                    b.Property<int>("ArtistID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ArtistId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ArtistID"));
 
                     b.Property<string>("FirstName")
                         .IsRequired()
@@ -279,20 +279,20 @@ namespace SP26ConcertMVCSeets.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("ArtistId");
+                    b.HasKey("ArtistID");
 
                     b.ToTable("Artists");
                 });
 
             modelBuilder.Entity("SP26ConcertClassLibrarySeets.Event", b =>
                 {
-                    b.Property<int>("EventId")
+                    b.Property<int>("EventID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EventId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EventID"));
 
-                    b.Property<DateTime>("Date")
+                    b.Property<DateTime?>("DateTime")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("EventName")
@@ -302,13 +302,13 @@ namespace SP26ConcertMVCSeets.Data.Migrations
                     b.Property<decimal>("GeneralAdmissionPrice")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<bool>("OpenSeating")
+                    b.Property<bool>("OpenSeatingAvailable")
                         .HasColumnType("bit");
 
                     b.Property<int>("VenueID")
                         .HasColumnType("int");
 
-                    b.HasKey("EventId");
+                    b.HasKey("EventID");
 
                     b.HasIndex("VenueID");
 
@@ -323,7 +323,7 @@ namespace SP26ConcertMVCSeets.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("GenreID"));
 
-                    b.Property<string>("GenreName")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -347,7 +347,7 @@ namespace SP26ConcertMVCSeets.Data.Migrations
                     b.Property<decimal>("Cost")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("EventId")
+                    b.Property<int>("EventID")
                         .HasColumnType("int");
 
                     b.Property<bool>("Paid")
@@ -357,7 +357,7 @@ namespace SP26ConcertMVCSeets.Data.Migrations
 
                     b.HasIndex("AppUserId");
 
-                    b.HasIndex("EventId");
+                    b.HasIndex("EventID");
 
                     b.ToTable("Tickets");
                 });
@@ -445,13 +445,13 @@ namespace SP26ConcertMVCSeets.Data.Migrations
                 {
                     b.HasOne("SP26ConcertClassLibrarySeets.Artist", null)
                         .WithMany()
-                        .HasForeignKey("ArtistsArtistId")
+                        .HasForeignKey("ArtistsArtistID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("SP26ConcertClassLibrarySeets.Event", null)
                         .WithMany()
-                        .HasForeignKey("EventsEventId")
+                        .HasForeignKey("EventsEventID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -460,7 +460,7 @@ namespace SP26ConcertMVCSeets.Data.Migrations
                 {
                     b.HasOne("SP26ConcertClassLibrarySeets.Artist", null)
                         .WithMany()
-                        .HasForeignKey("ArtistsArtistId")
+                        .HasForeignKey("ArtistsArtistID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -543,7 +543,7 @@ namespace SP26ConcertMVCSeets.Data.Migrations
 
                     b.HasOne("SP26ConcertClassLibrarySeets.Event", "Event")
                         .WithMany("Tickets")
-                        .HasForeignKey("EventId")
+                        .HasForeignKey("EventID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
