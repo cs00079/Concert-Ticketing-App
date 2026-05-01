@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SP26ConcertClassLibrarySeets;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -12,14 +13,15 @@ namespace SP26ConcertClassLibrarySeets
         [Key]
         public int GenreID { get; set; }
         [Required]
-        public string GenreName { get; set; }
+        public string Name { get; set; }
         public List<Artist> Artists { get; set; } = new List<Artist>();
-        public Genre(string genreName)
+
+        public Genre(string name)
         {
-            this.GenreName = genreName;
+            this.Name = name;
         }
-        public Genre()
-        {
-        }
+
+
+
     }
 }

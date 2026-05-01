@@ -1,22 +1,23 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using SP26ConcertClassLibrarySeets;
+using SP26ConcertClassLibrarySeets;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace SP26ConcertClassLibrarySeets
 {
     public class Artist
     {
-
-
         [Key]
-        public int ArtistId { get; set; }
-
-
-
+        public int ArtistID { get; set; }
         [Required]
         public string FirstName { get; set; }
-
         [Required]
         public string LastName { get; set; }
-
 
         public string FullName
         {
@@ -25,19 +26,22 @@ namespace SP26ConcertClassLibrarySeets
                 return this.FirstName + " " + this.LastName;
             }
         }
-        //navigation property for the events that the artist is performing at.
-        public List<Event> Events { get; set; } = new List<Event>();
 
+        public List<Event> Events { get; set; } = new List<Event>();
         public List<Genre> Genres { get; set; } = new List<Genre>();
 
-        public Artist(string firstName, string lastName)
+        public Artist(string first, string last)
         {
-            this.FirstName = firstName;
-            this.LastName = lastName;
+            this.FirstName = first;
+            this.LastName = last;
         }
+
         public Artist()
         {
 
         }
+
+
+
     }
 }

@@ -1,7 +1,9 @@
 ﻿using SP26ConcertClassLibrarySeets;
+using SP26ConcertClassLibrarySeets;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Data.SqlTypes;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,40 +13,32 @@ namespace SP26ConcertClassLibrarySeets
     public class Event
     {
         [Key]
-        public int EventId { get; set; }
-        [Required]
-        public DateTime? Date { get; set; }
+        public int EventID { get; set; }
         [Required]
         public string EventName { get; set; }
+        public DateTime? DateTime { get; set; }
+        [Required] //Don't have to add Required bc bool is only either true or false.
+        public bool OpenSeatingAvailable { get; set; }
         [Required]
-        public bool OpenSeating { get; set; }
-
-
-        [DataType(DataType.Currency)]
+        [DataType(DataType.Currency)] //making it Required isn't necessary yet again bc it is 0.00
         public decimal GeneralAdmissionPrice { get; set; }
 
-        //Behind the scenes , this will be VenueID
-
-        //sometimes you will have a 0 to 1 relationship between two classes. In this case, an event may or may not have a venue. This is because some events may be virtual and do not require a physical location. In this case, the VenueID property can be nullable to allow for events that do not have a venue.
-        //here is the object for reference to a fk relationship
-
+        //behind the scenes, this is VenueID
+        //everytime we make a foreign key we have to go to the other side and create a list because it is many. 
         [Required]
-        public Venue Venue { get; set; }
-
+        public Venue Venue { get; set; } //if we didn't have it as required we could add a question mark next to Venue but it is not needed bc the default value is null due to it being a complex datatype
         public List<Ticket> Tickets { get; set; } = new List<Ticket>();
         public List<Artist> Artists { get; set; } = new List<Artist>();
-        public Event(Venue venue, string eventName, DateTime? date, bool openSeating, decimal generalAdmissionPrice)
+
+        public Event(Venue venue, string eventName, DateTime? datetime, bool openSeatingAvailable,
+            decimal generalAdmissionPrice) //If you think that you will use DateTime most the time, add it in constructor. Otherwsie you can leave it out since it isn't required.
         {
             this.Venue = venue;
             this.EventName = eventName;
-            this.Date = date;
-            this.OpenSeating = openSeating;
+            this.DateTime = datetime;
+            this.OpenSeatingAvailable = openSeatingAvailable;
             this.GeneralAdmissionPrice = generalAdmissionPrice;
-
         }
-        //connect venue to event with a foreign key relationship
-        //VenueID goes into Event
-
 
         public Event()
         {

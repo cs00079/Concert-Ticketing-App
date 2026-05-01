@@ -8,44 +8,43 @@ namespace SP26ConcertMVCSeets.Controllers
 {
     public class EventController : Controller
     {
-        private IEventRepo _eventRepository;
-        private IArtistRepo _artistRepo;
+        private IEventRepo iEventRepo;
+        private IArtistRepo iArtistRepo;
+        private IVenueRepo iVenueRepo;
+        private IGenreRepo iGenreRepo;
 
-        public EventController(IEventRepo eventRepository, IArtistRepo artistRepo)
+        public EventController(IEventRepo eventRepo, IArtistRepo artistRepo, IVenueRepo venueRepo, IGenreRepo genreRepo)
         {
-            this._eventRepository = eventRepository;
-            this._artistRepo = artistRepo;
+            this.iEventRepo = eventRepo;
+            this.iArtistRepo = artistRepo;
+            this.iVenueRepo = venueRepo;
+            this.iGenreRepo = genreRepo;
         }
 
-        [HttpGet]
-        public IActionResult ListAllEvents()
+        public void CreateDropdowns()
         {
-            var viewModel = new SearchEventsViewModel
-            {
-                Events = new List<Event>()
-            };
-            ViewData["ArtistDropdown"] = new SelectList(
-                _artistRepo.GetAllArtists(),
-                "ArtistId",
-                "FullName");
-            return View(viewModel);
+            ViewData["ArtistDropdown"] = new SelectList(this.iArtistRepo.GetAllArtists(), "ArtistID", "FullName");
+            ViewData["VenueDropdown"] = new SelectList(this.iVenueRepo.GetAllVenues(), "VenueID", "VenueName");
+            ViewData["GenreDropdown"] = new SelectList(this.iGenreRepo.GetAllGenres(), "GenreID", "Name");
         }
 
         [HttpGet]
         public IActionResult SearchEvents()
         {
-            return RedirectToAction(nameof(ListAllEvents));
+            SearchEventsViewModel viewModel = new SearchEventsViewModel();
+            CreateDropdowns();
+            return View(viewModel);
         }
 
-        [HttpPost]
-        public IActionResult ListAllEvents(SearchEventsViewModel viewModel)
+        public IActionResult SearchEventsResult(SearchEventsViewModel viewModel)
         {
-            List<Event> events = this._eventRepository.GetAllEvents();
+            CreateDropdowns();
+            List<Event> events = this.iEventRepo.GetAllEvents();
 
-            if (viewModel.Date != null)
+            if (viewModel.DateTime != null)
             {
-                events = events.Where(e => e.Date != null).ToList();
-                events = events.Where(e => e.Date.Value.Date == viewModel.Date.Value.Date).ToList();
+                events = events.Where(e => e.DateTime != null).ToList();
+                events = events.Where(e => e.DateTime.Value.Date == viewModel.DateTime.Value.Date).ToList();
             }
             if (!String.IsNullOrEmpty(viewModel.EventName))
             {
@@ -53,7 +52,7 @@ namespace SP26ConcertMVCSeets.Controllers
             }
             if (viewModel.ArtistID != null)
             {
-                events = events.Where(e => e.Artists.Any(a => a.ArtistId == viewModel.ArtistID)).ToList();
+                events = events.Where(e => e.Artists.Any(a => a.ArtistID == viewModel.ArtistID)).ToList();
             }
             if (viewModel.GenreID != null)
             {
@@ -64,16 +63,10 @@ namespace SP26ConcertMVCSeets.Controllers
                 events = events.Where(e => e.Venue.VenueID == viewModel.VenueID).ToList();
             }
 
-            events = events.OrderByDescending(e => e.Date).ToList();
-            viewModel.Events = events;
+            events = events.OrderBy(e => e.DateTime).ToList();
+            viewModel.SearchResult = events;
 
-            ViewData["ArtistDropdown"] = new SelectList(
-                _artistRepo.GetAllArtists(),
-                "ArtistId",
-                "FullName",
-                viewModel.ArtistID);
-
-            return View(viewModel);
+            return View("SearchEvents", viewModel);
         }
     }
 }

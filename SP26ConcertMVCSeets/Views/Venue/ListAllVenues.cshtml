@@ -6,15 +6,15 @@
 
 <h1>List All Venues</h1>
 
-<table class="table table-bordered">
+<table class="table table-bordered table-striped">
     <thead>
         <tr>
             <th>Venue Name</th>
             <th>Address</th>
-            <th>Capacity</th>
             <th>Type</th>
+            <th>Capacity</th>
             <th>Next Event</th>
-            <th>Number of Events</th>
+            <th># of Events</th>
         </tr>
     </thead>
     <tbody>
@@ -25,15 +25,24 @@
                 <td>@currentVenue.AddressFriendlyName</td>
                 <td>@currentVenue.VenueType</td>
                 <td>@currentVenue.Capacity</td>
-                @if (currentVenue.Events.Any(e => e.Date >= DateTime.Now))
+                @if (currentVenue.Events.Where(e => e.DateTime >= DateTime.Now).Any())
                 {
-                    <td>@currentVenue.Events.Where(e => e.Date >= DateTime.Now).OrderBy(e => e.Date).First().EventName - @currentVenue.Events.Where(e => e.Date >= DateTime.Now).OrderBy(e => e.Date).First().Date</td>
+                    <td>@currentVenue.Events.Where(e => e.DateTime >= DateTime.Now).OrderBy(e => e.DateTime).First().EventName - @currentVenue.Events.Where(e => e.DateTime >= DateTime.Now).OrderBy(e => e.DateTime).First().DateTime</td>
                 }
                 else
                 {
-                    <td>No upcoming Events!</td>
+                    <td>No upcoming events!</td>
                 }
-                <td>@currentVenue.Events.Count()</td>
+                <td>
+                    @if (@currentVenue.Events.Any())
+                    {
+                        <a class="btn btn-outline-primary" asp-controller="Event" asp-action="SearchEventsResult" asp-route-VenueID="@currentVenue.VenueID">@currentVenue.Events.Count</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-primary disabled" asp-controller="Event" asp-action="SearchEventsResult" asp-route-VenueID="@currentVenue.VenueID">@currentVenue.Events.Count</a>
+                    }
+                </td>
             </tr>
         }
     </tbody>

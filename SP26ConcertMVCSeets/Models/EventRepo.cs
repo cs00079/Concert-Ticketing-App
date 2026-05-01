@@ -6,22 +6,16 @@ namespace SP26ConcertMVCSeets.Models
 {
     public class EventRepo : IEventRepo
     {
-        private readonly ApplicationDbContext _context;
+        private ApplicationDbContext database;
 
-        public EventRepo(ApplicationDbContext context)
+        public EventRepo(ApplicationDbContext dbcontext)
         {
-            _context = context;
+            this.database = dbcontext;
         }
 
-        public List<Event> GetAllEvents()
+        List<Event> IEventRepo.GetAllEvents()
         {
-            return _context.Events.ToList();
+            return database.Events.Include(e => e.Artists).ThenInclude(a => a.Genres).Include(e => e.Venue).ToList();
         }
-
-
-
-
-
-
     }
 }
