@@ -50,7 +50,7 @@ namespace SP26TestProjectSeets
             this.controller.SearchEventsResult(viewModel);
             Assert.Equal(expected, viewModel.SearchResult.Count);
         }
-
+        [Fact]
         public void ShouldSearchEventsByArtist()
         {
             int expected = 1;
@@ -63,7 +63,7 @@ namespace SP26TestProjectSeets
             this.controller.SearchEventsResult(viewModel);
             Assert.Equal(expected, viewModel.SearchResult.Count);
         }
-
+        [Fact]
         public void ShouldSearchEventsByGenre()
         {
             int expected = 1;
@@ -76,7 +76,7 @@ namespace SP26TestProjectSeets
             this.controller.SearchEventsResult(viewModel);
             Assert.Equal(expected, viewModel.SearchResult.Count);
         }
-
+        [Fact]
         public void ShouldSearchEventsByVenue()
         {
             int expected = 3;
