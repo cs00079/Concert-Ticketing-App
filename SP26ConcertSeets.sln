@@ -9,6 +9,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SP26ConcertClassLibrarySeet
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SP26TestProjectSeets", "SP26TestProjectSeets\SP26TestProjectSeets.csproj", "{BBC3FE5D-667F-48D8-ABF3-265BDE09A3BE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MIST450FinalReviewClassLibrarySeets", "MIST450FinalReviewSeets\MIST450FinalReviewClassLibrarySeets.csproj", "{F54CF66E-C0A2-4C24-86BC-868CB34162EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MIST450FinalReviewMVCSeets", "MIST450FinalReviewMVCSeets\MIST450FinalReviewMVCSeets.csproj", "{38FCF2EC-6054-4C04-A86E-FFBF36FFBFF5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MIST450FinalReviewTestSeets", "MIST450FinalReviewTestSeets\MIST450FinalReviewTestSeets.csproj", "{173F403A-87E8-41E6-83F2-F6FDE4B76EEB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +33,18 @@ Global
 		{BBC3FE5D-667F-48D8-ABF3-265BDE09A3BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BBC3FE5D-667F-48D8-ABF3-265BDE09A3BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BBC3FE5D-667F-48D8-ABF3-265BDE09A3BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F54CF66E-C0A2-4C24-86BC-868CB34162EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F54CF66E-C0A2-4C24-86BC-868CB34162EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F54CF66E-C0A2-4C24-86BC-868CB34162EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F54CF66E-C0A2-4C24-86BC-868CB34162EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{38FCF2EC-6054-4C04-A86E-FFBF36FFBFF5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38FCF2EC-6054-4C04-A86E-FFBF36FFBFF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38FCF2EC-6054-4C04-A86E-FFBF36FFBFF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38FCF2EC-6054-4C04-A86E-FFBF36FFBFF5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{173F403A-87E8-41E6-83F2-F6FDE4B76EEB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{173F403A-87E8-41E6-83F2-F6FDE4B76EEB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{173F403A-87E8-41E6-83F2-F6FDE4B76EEB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{173F403A-87E8-41E6-83F2-F6FDE4B76EEB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
