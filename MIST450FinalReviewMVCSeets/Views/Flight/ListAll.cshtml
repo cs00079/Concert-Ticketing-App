@@ -1,0 +1,35 @@
+﻿@using MIST450FinalReviewClassLibrarySeets
+@model IEnumerable<Flight>
+@{
+    ViewData["Title"] = "ListAllFlights";
+}
+
+<h1>List All Flights</h1>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Departure</th>
+            <th>Arrival</th>
+            <th>Origin</th>
+            <th>Destination</th>
+            <th>Airline</th>
+            <th>Plane</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Flight currentFlight in Model)
+        {
+            <tr>
+                <td>@currentFlight.Departure.ToString("MM/dd/yyyy")</td>
+                <td>@currentFlight.Arrival.ToString("MM/dd/yyyy")</td>
+                <td>@currentFlight.SourceAirport.AirportCode - @currentFlight.SourceAirport.AirportName</td>
+                <td>@currentFlight.DestinationAirport.AirportCode - @currentFlight.DestinationAirport.AirportName</td>
+                <td>@currentFlight.Plane.Airline.AirlineName</td>
+                <td>@currentFlight.Plane.Model</td>
+                <td>$@currentFlight.Price</td>
+            </tr>
+        }
+    </tbody>
+</table>

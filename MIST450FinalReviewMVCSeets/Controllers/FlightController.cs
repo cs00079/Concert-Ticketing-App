@@ -8,44 +8,41 @@ namespace MIST450FinalReviewMVCSeets.Controllers
     public class FlightController : Controller
     {
         private IFlightRepo iFlightRepo;
+
         public FlightController(IFlightRepo flightRepo)
         {
             this.iFlightRepo = flightRepo;
-            
         }
 
-        //POST
+        // GET - List all flights
+        public IActionResult Index()
+        {
+            List<Flight> flights = this.iFlightRepo.GetAllFlights();
+            return View(flights);
+        }
+
+        // POST - Search flights
         public IActionResult SearchFlights(SearchFlightsViewModel viewModel)
         {
-            //Get all flights
+            List<Flight> flights = this.iFlightRepo.GetAllFlights();
 
-            List<Flight> flights=this.iFlightRepo.GetAllFlights();
-
-            
-            
-            //filter down by search criteria
             if (viewModel.DepartureAirportID != null)
             {
-                flights.Where(f => f.SourceAirport.AirportId == viewModel.DepartureAirportID).ToList();
-
+                flights = flights.Where(f => f.SourceAirport.AirportId == viewModel.DepartureAirportID).ToList();
             }
 
             if (viewModel.ArrivalAirportID != null)
             {
-                flights.Where(f => f.DestinationAirport.AirportId == viewModel.ArrivalAirportID).ToList();
-
+                flights = flights.Where(f => f.DestinationAirport.AirportId == viewModel.ArrivalAirportID).ToList();
             }
 
-            if(viewModel.AirlineID != null) 
+            if (viewModel.AirlineID != null)
             {
                 flights = flights.Where(f => f.Plane.Airline.AirlineID == viewModel.AirlineID).ToList();
+            }
 
-
-            //set the search result on the view model
             viewModel.SearchResult = flights;
-
             return View(viewModel);
-
         }
     }
 }
