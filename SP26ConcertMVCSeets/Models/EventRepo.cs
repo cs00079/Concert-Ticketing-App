@@ -6,20 +6,44 @@ namespace SP26ConcertMVCSeets.Models
 {
     public class EventRepo : IEventRepo
     {
-        private ApplicationDbContext database;
+        private readonly ApplicationDbContext _context;
 
-        public EventRepo(ApplicationDbContext dbContext)
+        public EventRepo(ApplicationDbContext context)
         {
-            this.database = dbContext;
+            _context = context;
+        }
+        public List<Event> GetAllEvents()
+        {
+            return _context.Events.Include(e => e.Artists).
+                ThenInclude(a => a.Genres).
+                Include(e => e.Venue).
+                ToList();
         }
 
-        List<Event> IEventRepo.GetAllEvents()
+        public int AddEvent(Event @event)
         {
-            return database.Events
-                .Include(e => e.Artists)
-                .ThenInclude(a => a.Genres)
-                .Include(e => e.Venue)
-                .ToList();
+            _context.Events.Add(@event);
+            _context.SaveChanges();
+            return @event.EventID;
         }
+        public Event FindEvent(int eventID)
+        {
+            return _context.Events.Include(e => e.Venue).Include(e => e.Artists).Where(e => e.EventID == eventID).FirstOrDefault();
+
+        }
+        public void UpdateEvent(Event @event)
+        {
+            _context.Events.Update(@event);
+            _context.SaveChanges();
+        }
+
+        public void DeleteEvent(int eventID)
+        {
+            var pulledEvent = _context.Events.Find(eventID);
+            _context.Events.Remove(pulledEvent);
+            _context.SaveChanges();
+        }
+
     }
+
 }

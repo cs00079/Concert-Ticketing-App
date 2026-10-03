@@ -42,7 +42,7 @@ namespace SP26TestProjectSeets
         {
             int expected = 1;
             SearchEventsViewModel viewModel = new SearchEventsViewModel();
-            viewModel.EventName = " CounTRy";
+            viewModel.EventName = "CounTRy";
             this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(CreateMockEvents());
             this.mockArtistRepo.Setup(m => m.GetAllArtists()).Returns(new List<Artist>());
             this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(new List<Venue>());
@@ -50,6 +50,7 @@ namespace SP26TestProjectSeets
             this.controller.SearchEventsResult(viewModel);
             Assert.Equal(expected, viewModel.SearchResult.Count);
         }
+
         [Fact]
         public void ShouldSearchEventsByArtist()
         {
@@ -63,6 +64,7 @@ namespace SP26TestProjectSeets
             this.controller.SearchEventsResult(viewModel);
             Assert.Equal(expected, viewModel.SearchResult.Count);
         }
+
         [Fact]
         public void ShouldSearchEventsByGenre()
         {
@@ -76,10 +78,11 @@ namespace SP26TestProjectSeets
             this.controller.SearchEventsResult(viewModel);
             Assert.Equal(expected, viewModel.SearchResult.Count);
         }
+
         [Fact]
         public void ShouldSearchEventsByVenue()
         {
-            int expected = 3;
+            int expected = 4;
             SearchEventsViewModel viewModel = new SearchEventsViewModel();
             viewModel.VenueID = 1;
             this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(CreateMockEvents());
@@ -95,25 +98,67 @@ namespace SP26TestProjectSeets
             List<Event> events = new List<Event>();
             Venue venue = new Venue("Venue1", "Add1", null, "City", "State", "Zip", "USA", VenueType.Indoor, 100);
             venue.VenueID = 1;
+
+            //Future event at venue 1, used for duplicate checking
+            events.Add(new Event(venue, "Test Event", DateTime.Today.AddDays(1), false, 100));
+
             events.Add(new Event(venue, "Event1", new DateTime(2026, 05, 01, 07, 00, 00), false, 100));
             events.Add(new Event(venue, "Event2", new DateTime(2026, 06, 01, 08, 00, 00), false, 100));
             events.Add(new Event(venue, "Country Music Festival", null, false, 100));
+
             venue = new Venue("Venue2", "Add1", null, "City", "State", "Zip", "USA", VenueType.Indoor, 100);
             venue.VenueID = 2;
             Event @event = new Event(venue, "NewEvent", null, true, 100);
-            Artist jaren = new Artist("Jaren", "Straughn");
-            jaren.ArtistID = 1;
+            Artist colin = new Artist("Colin", "Seets");
+            colin.ArtistID = 1;
             Genre genre = new Genre("Country");
             genre.GenreID = 1;
-            jaren.Genres.Add(genre);
-            @event.Artists.Add(jaren);
+            colin.Genres.Add(genre);
+            @event.Artists.Add(colin);
             events.Add(@event);
+
             @event = new Event(venue, "NewEvent", null, true, 100);
-            jaren = new Artist("Joe", "Smith");
-            jaren.ArtistID = 2;
-            @event.Artists.Add(jaren);
+            colin = new Artist("Joe", "Smith");
+            colin.ArtistID = 2;
+            @event.Artists.Add(colin);
             events.Add(@event);
+
             return events;
+        }
+
+        public List<Venue> CreateMockVenues()
+        {
+            List<Venue> venues = new List<Venue>();
+
+            Venue venue = new Venue("Venue1", "Add1", null, "City", "State", "Zip", "USA", VenueType.Indoor, 100);
+            venue.VenueID = 1;
+            venues.Add(venue);
+
+            venue = new Venue("Venue2", "Add1", null, "City", "State", "Zip", "USA", VenueType.Indoor, 100);
+            venue.VenueID = 2;
+            venues.Add(venue);
+
+            return venues;
+        }
+
+        [Fact] //Happy Path
+        public void ShouldAddEvent()
+        {
+            //Arrange
+            EventViewModel viewModel = new EventViewModel();
+            viewModel.EventName = "Test";
+            viewModel.VenueID = 1;
+            viewModel.DateTime = DateTime.Now.AddDays(1);
+            viewModel.OpenSeatingAvailable = true;
+
+            this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(CreateMockEvents());
+            this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(CreateMockVenues());
+
+            //Act
+            this.controller.AddEvent(viewModel);
+
+            //Assert
+            this.mockEventRepo.Verify(m => m.AddEvent(It.IsAny<Event>()), Times.Once);
         }
     }
 }

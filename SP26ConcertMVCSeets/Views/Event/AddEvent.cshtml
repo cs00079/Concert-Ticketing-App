@@ -1,0 +1,55 @@
+﻿@using SP26ConcertMVCSeets.ViewModels
+@model EventViewModel
+
+@{
+    ViewData["Title"] = "Add Event";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h1>Add Event</h1>
+            <form asp-controller="Event" asp-action="AddEvent" method="post">
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="EventName" class="form-label">Event Name</label>
+                    <input asp-for="EventName" class="form-control" />
+                    <span asp-validation-for="EventName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DateTime" class="form-label">Date/Time</label>
+                    <input asp-for="DateTime" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="DateTime" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Venue</label>
+                    <select class="form-control" asp-for="VenueID" asp-items="@ViewBag.VenueDropdown">
+                    </select>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input asp-for="OpenSeatingAvailable" type="checkbox" class="form-check-input" />
+                    <label asp-for="OpenSeatingAvailable" class="form-check-label">Open Seating?</label>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="GeneralAdmissionPrice" class="form-label">General Admission Price</label>
+                    <input asp-for="GeneralAdmissionPrice" type="number" step="0.01" class="form-control" />
+                    <span asp-validation-for="GeneralAdmissionPrice" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Event</button>
+                <a asp-controller="Event" asp-action="SearchEvents" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

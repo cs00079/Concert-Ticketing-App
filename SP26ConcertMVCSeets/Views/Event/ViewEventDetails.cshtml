@@ -1,0 +1,63 @@
+﻿@using SP26ConcertClassLibrarySeets
+@model Event
+
+@{
+    ViewData["Title"] = "Event Details";
+}
+
+<h1>@Model.EventName</h1>
+
+<h3>Event Details</h3>
+
+<table class="table">
+    <tr>
+        <td>Event ID:</td>
+        <td>@Model.EventID</td>
+    </tr>
+    <tr>
+        <td>Date and Time:</td>
+        <td>
+            @if (Model.DateTime.HasValue)
+            {
+                @Model.DateTime
+            }
+            else
+            {
+                <span>Not specified</span>
+            }
+        </td>
+    </tr>
+    <tr>
+        <td>General Admission Price:</td>
+        <td>@Model.GeneralAdmissionPrice.ToString("C")</td>
+    </tr>
+    <tr>
+        <td>Open Seating:</td>
+        <td>@(Model.OpenSeatingAvailable ? "Yes" : "No")</td>
+    </tr>
+</table>
+
+<h3>Venue Information</h3>
+<div>
+    <p>@Model.Venue.VenueName</p>
+    <p>Capacity: @Model.Venue.Capacity</p>
+</div>
+
+<h3>Artist Information</h3>
+<div>
+    @if (!Model.Artists.Any())
+    {
+        <p>No artists are associated with this event.</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (Artist artist in Model.Artists)
+            {
+                <li>@artist.FullName</li>
+            }
+        </ul>
+    }
+</div>
+
+<a asp-controller="Event" asp-action="SearchEvents" class="btn btn-secondary">Back to Search</a>
