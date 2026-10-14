@@ -3,6 +3,7 @@ using SP26ConcertClassLibrarySeets;
 using SP26ConcertMVCSeets.Controllers;
 using SP26ConcertMVCSeets.Models;
 using SP26ConcertMVCSeets.ViewModels;
+using System.ComponentModel.DataAnnotations;
 
 namespace SP26TestProjectSeets
 {
@@ -21,6 +22,11 @@ namespace SP26TestProjectSeets
             this.mockVenueRepo = new Mock<IVenueRepo>();
             this.mockGenreRepo = new Mock<IGenreRepo>();
             this.controller = new EventController(mockEventRepo.Object, mockArtistRepo.Object, mockVenueRepo.Object, mockGenreRepo.Object);
+
+            //Default empty lists so the dropdowns never get a null list
+            this.mockArtistRepo.Setup(m => m.GetAllArtists()).Returns(new List<Artist>());
+            this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(new List<Venue>());
+            this.mockGenreRepo.Setup(m => m.GetAllGenres()).Returns(new List<Genre>());
         }
 
         [Fact]
@@ -141,6 +147,8 @@ namespace SP26TestProjectSeets
             return venues;
         }
 
+        // ---------------- ADD ----------------
+
         [Fact] //Happy Path
         public void ShouldAddEvent()
         {
@@ -150,6 +158,57 @@ namespace SP26TestProjectSeets
             viewModel.VenueID = 1;
             viewModel.DateTime = DateTime.Now.AddDays(1);
             viewModel.OpenSeatingAvailable = true;
+            viewModel.GeneralAdmissionPrice = 100;
+
+            this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(CreateMockEvents());
+            this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(CreateMockVenues());
+
+            //Capture the event the controller tries to save
+            Event @event = null;
+            this.mockEventRepo.Setup(m => m.AddEvent(It.IsAny<Event>())).Callback<Event>(e => @event = e);
+
+            //Act
+            this.controller.AddEvent(viewModel);
+
+            //Assert
+            Assert.NotNull(@event);
+            Assert.Equal(viewModel.EventName, @event.EventName);
+            Assert.Equal(viewModel.DateTime, @event.DateTime);
+            Assert.Equal(viewModel.OpenSeatingAvailable, @event.OpenSeatingAvailable);
+            Assert.Equal(viewModel.VenueID, @event.Venue.VenueID);
+        }
+
+        [Fact]
+        public void ShouldNotAddEventDuplicate()
+        {
+            //Arrange - same venue and same date/time as "Test Event" in the mock data
+            EventViewModel viewModel = new EventViewModel();
+            viewModel.EventName = "Test Event";
+            viewModel.DateTime = DateTime.Today.AddDays(1);
+            viewModel.OpenSeatingAvailable = false;
+            viewModel.GeneralAdmissionPrice = 100;
+            viewModel.VenueID = 1;
+
+            this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(CreateMockEvents());
+            this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(CreateMockVenues());
+
+            //Act
+            this.controller.AddEvent(viewModel);
+
+            //Assert - nothing should be saved
+            this.mockEventRepo.Verify(m => m.AddEvent(It.IsAny<Event>()), Times.Never);
+        }
+
+        [Fact]
+        public void ShouldNotAddEventPast()
+        {
+            //Arrange - date is in the past
+            EventViewModel viewModel = new EventViewModel();
+            viewModel.EventName = "Past Event";
+            viewModel.DateTime = DateTime.Today.AddDays(-1);
+            viewModel.OpenSeatingAvailable = false;
+            viewModel.GeneralAdmissionPrice = 100;
+            viewModel.VenueID = 1;
 
             this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(CreateMockEvents());
             this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(CreateMockVenues());
@@ -158,7 +217,139 @@ namespace SP26TestProjectSeets
             this.controller.AddEvent(viewModel);
 
             //Assert
-            this.mockEventRepo.Verify(m => m.AddEvent(It.IsAny<Event>()), Times.Once);
+            this.mockEventRepo.Verify(m => m.AddEvent(It.IsAny<Event>()), Times.Never);
         }
+
+        [Fact]
+        public void ShouldNotAddEventInvalidModel()
+        {
+            //Arrange - empty form, nothing filled in
+            EventViewModel viewModel = new EventViewModel();
+            List<ValidationResult> validationResults = new List<ValidationResult>();
+
+            //Act - run the [Required] checks on the ViewModel
+            bool isValid = Validator.TryValidateObject(viewModel, new ValidationContext(viewModel), validationResults);
+
+            //Assert - DateTime is the first required field, so its error comes first
+            Assert.False(isValid);
+            Assert.Equal("The DateTime field is required.", validationResults.First().ErrorMessage);
+        }
+
+        // ---------------- EDIT ----------------
+
+        [Fact] //Happy Path
+        public void ShouldEditEvent()
+        {
+            //Arrange
+            Event existingEvent = CreateMockEvents().First();
+            existingEvent.EventID = 1;
+            existingEvent.EventName = "Original Event";
+
+            EventViewModel viewModel = new EventViewModel();
+            viewModel.EventID = 1;
+            viewModel.EventName = "Updated Event";
+            viewModel.DateTime = DateTime.Now.AddDays(1);
+            viewModel.OpenSeatingAvailable = true;
+            viewModel.GeneralAdmissionPrice = 100;
+            viewModel.VenueID = 1;
+
+            this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(new List<Event>());
+            this.mockEventRepo.Setup(m => m.FindEvent(1)).Returns(existingEvent);
+            this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(CreateMockVenues());
+
+            //Capture the event the controller tries to update
+            Event updatedEvent = null;
+            this.mockEventRepo.Setup(m => m.UpdateEvent(It.IsAny<Event>())).Callback<Event>(e => updatedEvent = e);
+
+            //Act
+            this.controller.EditEvent(viewModel);
+
+            //Assert
+            Assert.NotNull(updatedEvent);
+            Assert.Equal(viewModel.EventName, updatedEvent.EventName);
+            Assert.Equal(viewModel.DateTime, updatedEvent.DateTime);
+            Assert.Equal(viewModel.VenueID, updatedEvent.Venue.VenueID);
+        }
+
+        [Fact]
+        public void ShouldNotEditDuplicateEvent()
+        {
+            //Arrange - a second event already sits at the same venue and time
+            Event existingEvent = CreateMockEvents().First();
+            existingEvent.EventID = 1;
+
+            Event duplicateEvent = new Event(existingEvent.Venue, "Another Event", existingEvent.DateTime, false, 100);
+            duplicateEvent.EventID = 2;
+
+            EventViewModel viewModel = new EventViewModel();
+            viewModel.EventID = existingEvent.EventID;
+            viewModel.EventName = "Updated Event";
+            viewModel.DateTime = existingEvent.DateTime;
+            viewModel.OpenSeatingAvailable = true;
+            viewModel.GeneralAdmissionPrice = 100;
+            viewModel.VenueID = existingEvent.Venue.VenueID;
+
+            this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(new List<Event> { existingEvent, duplicateEvent });
+            this.mockEventRepo.Setup(m => m.FindEvent(1)).Returns(existingEvent);
+            this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(CreateMockVenues());
+
+            //Act
+            this.controller.EditEvent(viewModel);
+
+            //Assert
+            this.mockEventRepo.Verify(m => m.UpdateEvent(It.IsAny<Event>()), Times.Never);
+        }
+
+        [Fact]
+        public void ShouldNotEditEventThatAlreadyTookPlace()
+        {
+            //Arrange - event date is yesterday
+            Event existingEvent = CreateMockEvents().First();
+            existingEvent.EventID = 1;
+            existingEvent.DateTime = DateTime.Now.AddDays(-1);
+
+            EventViewModel viewModel = new EventViewModel();
+            viewModel.EventID = existingEvent.EventID;
+            viewModel.EventName = "Updated Event";
+            viewModel.DateTime = existingEvent.DateTime;
+            viewModel.OpenSeatingAvailable = true;
+            viewModel.GeneralAdmissionPrice = 100;
+            viewModel.VenueID = existingEvent.Venue.VenueID;
+
+            this.mockEventRepo.Setup(m => m.GetAllEvents()).Returns(new List<Event>());
+            this.mockEventRepo.Setup(m => m.FindEvent(1)).Returns(existingEvent);
+            this.mockVenueRepo.Setup(m => m.GetAllVenues()).Returns(CreateMockVenues());
+
+            //Act
+            this.controller.EditEvent(viewModel);
+
+            //Assert
+            this.mockEventRepo.Verify(m => m.UpdateEvent(It.IsAny<Event>()), Times.Never);
+        }
+
+        // ---------------- DELETE ----------------
+
+        [Fact] //Happy Path
+        public void ShouldDeleteEvent()
+        {
+            //Arrange - a future event with no tickets sold
+            Event existingEvent = CreateMockEvents().First();
+            existingEvent.EventID = 1;
+
+            EventViewModel viewModel = new EventViewModel();
+            viewModel.EventID = 1;
+            viewModel.EventName = existingEvent.EventName;
+            viewModel.DateTime = existingEvent.DateTime;
+            viewModel.VenueID = 1;
+
+            this.mockEventRepo.Setup(m => m.FindEvent(1)).Returns(existingEvent);
+
+            //Act
+            this.controller.DeleteEvent(viewModel);
+
+            //Assert - deleted exactly once, using the right primary key
+            this.mockEventRepo.Verify(m => m.DeleteEvent(1), Times.Once);
+        }
+
     }
 }

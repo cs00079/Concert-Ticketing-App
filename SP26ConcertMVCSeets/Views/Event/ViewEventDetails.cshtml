@@ -35,11 +35,16 @@
         <td>Open Seating:</td>
         <td>@(Model.OpenSeatingAvailable ? "Yes" : "No")</td>
     </tr>
+    <tr>
+        <td>Tickets Sold:</td>
+        <td>@Model.Tickets.Count</td>
+    </tr>
 </table>
 
 <h3>Venue Information</h3>
 <div>
     <p>@Model.Venue.VenueName</p>
+    <p>@Model.Venue.AddressFriendlyName</p>
     <p>Capacity: @Model.Venue.Capacity</p>
 </div>
 

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using SP26ConcertClassLibrarySeets;
 using SP26ConcertMVCSeets.Models;
@@ -80,6 +81,7 @@ namespace SP26ConcertMVCSeets.Controllers
         // ---------------- ADD ----------------
 
         [HttpGet]
+        [Authorize(Roles = "Admin,Employee")]
         public IActionResult AddEvent(int? venueID)
         {
             //Present the user with a form
@@ -96,6 +98,7 @@ namespace SP26ConcertMVCSeets.Controllers
         }
 
         [HttpPost] //Submit the form
+        [Authorize(Roles = "Admin,Employee")]
         public IActionResult AddEvent(EventViewModel viewModel)
         {
             //Input Validation
@@ -145,6 +148,7 @@ namespace SP26ConcertMVCSeets.Controllers
         // ---------------- EDIT ----------------
 
         [HttpGet]
+        [Authorize(Roles = "Admin,Employee")]
         public IActionResult EditEvent(int eventID)
         {
             if (eventID < 1)
@@ -173,6 +177,7 @@ namespace SP26ConcertMVCSeets.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin,Employee")]
         public IActionResult EditEvent(EventViewModel viewModel)
         {
             if (!ModelState.IsValid)
@@ -232,6 +237,7 @@ namespace SP26ConcertMVCSeets.Controllers
         // ---------------- DELETE ----------------
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public IActionResult ConfirmDeleteEvent(int eventID)
         {
             if (eventID < 1)
@@ -257,6 +263,7 @@ namespace SP26ConcertMVCSeets.Controllers
             return View(viewModel);
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult DeleteEvent(EventViewModel viewModel)
         {
             //Verify the primary key is valid
@@ -275,6 +282,14 @@ namespace SP26ConcertMVCSeets.Controllers
             if (@event.DateTime != null && @event.DateTime <= DateTime.Now)
             {
                 ModelState.AddModelError("DateTime", "Event already took place.");
+                CreateDropdowns();
+                return View("ConfirmDeleteEvent", viewModel);
+            }
+
+            //Cannot delete an event that has tickets sold
+            if (@event.Tickets.Any())
+            {
+                ModelState.AddModelError("EventID", "Cannot delete an event with tickets sold.");
                 CreateDropdowns();
                 return View("ConfirmDeleteEvent", viewModel);
             }
