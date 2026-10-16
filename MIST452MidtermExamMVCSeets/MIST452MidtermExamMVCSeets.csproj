@@ -15,4 +15,8 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.14" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\MIST452MidtermExamClassLibrarySeets\MIST452MidtermExamClassLibrarySeets.csproj" />
+  </ItemGroup>
+
 </Project>
